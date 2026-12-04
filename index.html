@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>WBSETCL 2026 | Office Executive Preparation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">W</div><div><strong>WBSETCL 2026</strong><small>OFFICE EXECUTIVE PREPARATION</small></div></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav id="mainNav">
+      <a href="#dashboard" class="nav-link active">Dashboard</a>
+      <a href="#exam" class="nav-link">Exam Pattern</a>
+      <a href="#syllabus" class="nav-link">Syllabus</a>
+      <a href="#practice" class="nav-link">Practice</a>
+      <a href="#selection" class="nav-link">Selection</a>
+      <a href="#plan" class="nav-link">Study Plan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div class="hero-copy">
+        <span class="eyebrow">EMPLOYMENT NOTIFICATION · REC/2026/04</span>
+        <h1>Your WBSETCL<br><span>Office Executive</span><br>preparation starts here.</h1>
+        <p>A focused study space for the 2026 recruitment examination. Learn topic by topic, practise MCQs and track your progress.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#practice">Start practising →</a>
+          <a class="btn ghost" href="#exam">View exam pattern</a>
+        </div>
+      </div>
+      <div class="deadline-card">
+        <span class="card-label">APPLICATION DEADLINE</span>
+        <div class="deadline-date">15 <small>DEC</small></div>
+        <strong>2026 · 11:55 PM</strong>
+        <div class="thin-line"></div>
+        <div class="date-row"><span>Application starts</span><b>25 Nov 2026</b></div>
+        <div class="date-row"><span>Office Executive vacancies</span><b>20</b></div>
+        <div class="date-row"><span>Pay scale</span><b>₹29,000–84,500</b></div>
+        <p class="muted tiny">Check the official notification for eligibility and application instructions.</p>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat"><span>EXAM QUESTIONS</span><strong>85</strong><small>85 marks total</small></article>
+      <article class="stat"><span>EXAM DURATION</span><strong>90 min</strong><small>Computer Based Test</small></article>
+      <article class="stat"><span>NEGATIVE MARKING</span><strong>−0.33</strong><small>For each wrong answer</small></article>
+      <article class="stat"><span>YOUR PRACTICE</span><strong id="attemptCount">0</strong><small>Practice attempts saved here</small></article>
+    </section>
+
+    <section class="section" id="exam">
+      <div class="section-heading"><div><span class="eyebrow">01 · KNOW YOUR EXAM</span><h2>Office Executive CBT pattern</h2></div><span class="tag">Official pattern</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part</th><th>Subject</th><th>Questions</th><th>Marks</th><th>Qualifying marks</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>Bengali / Nepali Test</td><td>10</td><td>10</td><td><b>4</b></td></tr>
+            <tr><td>B</td><td>General English</td><td>10</td><td>10</td><td>—</td></tr>
+            <tr><td>C</td><td>Arithmetic</td><td>20</td><td>20</td><td>—</td></tr>
+            <tr><td>D</td><td>Reasoning</td><td>15</td><td>15</td><td>—</td></tr>
+            <tr><td>E</td><td>General Knowledge</td><td>10</td><td>10</td><td>—</td></tr>
+            <tr><td>F</td><td>Proficiency in MS Office</td><td>20</td><td>20</td><td><b>8</b></td></tr>
+          </tbody>
+          <tfoot><tr><th colspan="2">TOTAL</th><th>85</th><th>85</th><th>—</th></tr></tfoot>
+        </table>
+      </div>
+      <div class="notice"><b>Important:</b> The minimum aggregate qualifying percentage is category-based: UR/EWS 40%, OBC 35%, SC 35%, ST 30%, PwBD 30%. Part-wise qualifying marks for Bengali/Nepali and MS Office apply to all candidates.</div>
+    </section>
+
+    <section class="section" id="syllabus">
+      <div class="section-heading"><div><span class="eyebrow">02 · WHAT TO STUDY</span><h2>Subject-wise syllabus planner</h2><p class="muted">Suggested preparation topics. The notification gives the exam sections and marks, not a detailed topic-by-topic syllabus.</p></div></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-heading"><div><span class="eyebrow">03 · TEST YOURSELF</span><h2>Practice MCQ test</h2><p class="muted">Starter question bank with sample questions across all six sections.</p></div><span class="tag">Instant results</span></div>
+      <div class="practice-layout">
+        <div class="practice-intro">
+          <h3>Ready for a practice session?</h3>
+          <p>Questions are selected from the sample bank. Each correct answer earns 1 mark and each wrong answer deducts 0.33.</p>
+          <label for="subjectSelect">Choose a subject</label>
+          <select id="subjectSelect">
+            <option value="all">All subjects</option>
+            <option value="Bengali / Nepali">Bengali / Nepali</option>
+            <option value="General English">General English</option>
+            <option value="Arithmetic">Arithmetic</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="General Knowledge">General Knowledge</option>
+            <option value="MS Office">MS Office</option>
+          </select>
+          <button class="btn primary full" id="startQuiz">Start practice test</button>
+          <p class="tiny muted">This is a practice sampler, not an official WBSETCL question paper or a complete 85-question mock test.</p>
+        </div>
+        <div class="quiz-panel" id="quizPanel">
+          <div class="empty-state"><div class="empty-icon">✎</div><b>Your questions will appear here</b><span>Select a subject and start practising.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="selection">
+      <div class="section-heading"><div><span class="eyebrow">04 · AFTER THE EXAM</span><h2>Complete selection process</h2><p class="muted">Stages described in the REC/2026/04 recruitment notification.</p></div></div>
+      <div class="timeline">
+        <article><span class="step">01</span><div><h3>Computer Based Test (CBT)</h3><p>85 questions, 85 marks and 90 minutes for Office Executive. Negative marking is 0.33 per wrong answer.</p></div><span class="stage-label">Written test</span></article>
+        <article><span class="step">02</span><div><h3>Interview shortlisting</h3><p>Candidates are shortlisted for interview in a 1:3 ratio in each category based on CBT performance.</p></div><span class="stage-label">Shortlisting</span></article>
+        <article><span class="step">03</span><div><h3>Personal Interview</h3><p>The interview carries 15 marks. Final selection considers combined CBT and interview performance, eligibility, vacancies, reservation rules and medical fitness.</p></div><span class="stage-label">15 marks</span></article>
+        <article><span class="step">04</span><div><h3>Pre-employment Medical Examination</h3><p>Selected candidates must qualify in the company's prescribed pre-employment medical examination.</p></div><span class="stage-label">Fitness</span></article>
+        <article><span class="step">05</span><div><h3>Document and Police Verification</h3><p>Police verification and applicable caste, EWS, PwBD, sports and other relevant certificate verification take place before appointment.</p></div><span class="stage-label">Verification</span></article>
+        <article><span class="step">06</span><div><h3>Appointment and probation</h3><p>Office Executive candidates are appointed provisionally and have a one-year probation period, with training as prescribed by the company.</p></div><span class="stage-label">Appointment</span></article>
+      </div>
+      <div class="notice warning"><b>Important service condition:</b> For posts 1–4, the notification requires a ₹1,00,000 employment bond at joining and a minimum four-year service commitment, including probation. Read the official notification carefully before accepting an appointment.</div>
+    </section>
+
+    <section class="section" id="eligibility">
+      <div class="section-heading"><div><span class="eyebrow">05 · BEFORE APPLYING</span><h2>Office Executive eligibility checklist</h2></div></div>
+      <div class="eligibility-card">
+        <ul>
+          <li>Age: 18–37 years as on 01 January 2026, with applicable relaxation under government rules.</li>
+          <li>Graduation in any discipline with 50% aggregate marks, OR graduation in any discipline with at least 50% marks at Higher Secondary level.</li>
+          <li>Must also satisfy one of the notification's specified computer-course / vocational / degree qualification routes.</li>
+          <li>The notification specifically includes a bachelor's degree in any discipline with MCA, subject to the stated 50% graduation or HS condition.</li>
+          <li>Must be able to read, speak and write Bengali or Nepali.</li>
+          <li>Must satisfy the West Bengal domicile requirement and other conditions in the notification.</li>
+        </ul>
+        <p class="tiny muted">This is a summary, not an eligibility decision. Check the exact qualification wording and certificate requirements in the official PDF.</p>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="section-heading"><div><span class="eyebrow">06 · DAILY ROUTINE</span><h2>Your study plan</h2><p class="muted">Tick off tasks as you complete them. Your checklist is saved in this browser.</p></div><span class="tag" id="planProgress">0% complete</span></div>
+      <div class="plan-card">
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="taskList" class="task-list"></div>
+      </div>
+    </section>
+
+    <section class="section official-links">
+      <div><span class="eyebrow">OFFICIAL SOURCE</span><h2>Always verify from WBSETCL</h2><p class="muted">Use the official career page for the notification, application link and any later updates or corrigenda.</p></div>
+      <a class="btn primary" href="https://www.wbsetcl.in/career.php" target="_blank" rel="noopener">WBSETCL Career Page ↗</a>
+    </section>
+  </main>
+
+  <footer><strong>WBSETCL 2026 · Office Executive Preparation</strong><span>Independent study tool · Not an official WBSETCL website</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

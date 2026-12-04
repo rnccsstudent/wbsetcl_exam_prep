@@ -1,0 +1,47 @@
+const subjects = [
+ {name:"Bengali / Nepali",marks:10,topics:["ব্যাকরণ / Grammar","সমার্থক ও বিপরীতার্থক শব্দ","বাগধারা ও প্রবাদ","শুদ্ধ বানান ও বাক্য সংশোধন","বোধগম্যতা / অনুচ্ছেদ"]},
+ {name:"General English",marks:10,topics:["Parts of Speech and Tenses","Articles and Prepositions","Subject–Verb Agreement","Synonyms and Antonyms","Error Detection and Sentence Correction","Reading Comprehension"]},
+ {name:"Arithmetic",marks:20,topics:["Number System and Simplification","Percentage","Ratio and Proportion","Profit, Loss and Discount","Simple and Compound Interest","Average","Time and Work","Time, Speed and Distance","Mensuration and Data Interpretation"]},
+ {name:"Reasoning",marks:15,topics:["Number and Alphabet Series","Analogy and Classification","Coding–Decoding","Blood Relations","Direction Sense","Ranking and Order","Syllogism","Venn Diagrams","Non-verbal Reasoning"]},
+ {name:"General Knowledge",marks:10,topics:["Indian Constitution and Polity","Indian History and Geography","West Bengal General Knowledge","General Science","Economy basics","Important national and international events","Current affairs (revise regularly)"]},
+ {name:"MS Office",marks:20,topics:["MS Word: formatting, tables, page setup and shortcuts","MS Excel: cells, formulas, functions, charts and sorting","MS PowerPoint: slides, layouts, transitions and presentation","MS Outlook and basic email operations","File extensions and common keyboard shortcuts","Computer fundamentals, hardware, software and operating systems"]}
+];
+const questionBank = [
+ {s:"Bengali / Nepali",q:"'আকাশ' শব্দের একটি সমার্থক শব্দ কোনটি?",o:["গগন","পাতাল","ধরণী","সাগর"],a:0,e:"গগন শব্দটি আকাশের সমার্থক।"},
+ {s:"Bengali / Nepali",q:"'উন্নতি' শব্দের বিপরীতার্থক শব্দ কোনটি?",o:["অগ্রগতি","অবনতি","সমৃদ্ধি","বিকাশ"],a:1,e:"উন্নতির বিপরীত শব্দ অবনতি।"},
+ {s:"Bengali / Nepali",q:"'চোখের মণি' বাগধারাটির অর্থ কী?",o:["অপ্রিয় ব্যক্তি","অত্যন্ত প্রিয় ব্যক্তি","অপরিচিত ব্যক্তি","চোখের রোগ"],a:1,e:"চোখের মণি অর্থ অত্যন্ত প্রিয় ব্যক্তি।"},
+ {s:"General English",q:"Choose the correct spelling.",o:["Accomodation","Acommodation","Accommodation","Acomodation"],a:2,e:"The correct spelling is Accommodation."},
+ {s:"General English",q:"Choose the correct sentence.",o:["She go to school.","She goes to school.","She going school.","She gone to school."],a:1,e:"With 'she' in the simple present tense, use 'goes'."},
+ {s:"General English",q:"The antonym of 'Ancient' is:",o:["Old","Antique","Modern","Historic"],a:2,e:"Modern is the opposite of ancient."},
+ {s:"Arithmetic",q:"What is 20% of 250?",o:["25","40","50","60"],a:2,e:"20/100 × 250 = 50."},
+ {s:"Arithmetic",q:"A product is bought for ₹400 and sold for ₹500. Profit percentage is:",o:["20%","25%","30%","15%"],a:1,e:"Profit = 100. Profit % = 100/400 × 100 = 25%."},
+ {s:"Arithmetic",q:"The average of 10, 20 and 30 is:",o:["15","20","25","30"],a:1,e:"Average = (10 + 20 + 30) / 3 = 20."},
+ {s:"Reasoning",q:"Find the next number: 2, 4, 8, 16, __",o:["18","24","30","32"],a:3,e:"Each number is multiplied by 2. The next number is 32."},
+ {s:"Reasoning",q:"If CAT is coded as DBU (each letter +1), DOG is coded as:",o:["EPH","EOG","FPH","DPH"],a:0,e:"D→E, O→P, G→H. So DOG becomes EPH."},
+ {s:"Reasoning",q:"A is taller than B. B is taller than C. Who is the shortest?",o:["A","B","C","Cannot say"],a:2,e:"A > B > C, so C is the shortest."},
+ {s:"General Knowledge",q:"What is the capital of West Bengal?",o:["Siliguri","Howrah","Kolkata","Durgapur"],a:2,e:"Kolkata is the capital of West Bengal."},
+ {s:"General Knowledge",q:"The Constitution of India came into effect on:",o:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,e:"The Constitution came into effect on 26 January 1950."},
+ {s:"General Knowledge",q:"WBSETCL is primarily responsible for:",o:["Electricity generation","Electricity transmission","Water supply","Road construction"],a:1,e:"WBSETCL is West Bengal's electricity transmission company."},
+ {s:"MS Office",q:"Which MS Excel function adds numbers in a range?",o:["COUNT","SUM","MAX","IF"],a:1,e:"SUM adds the numbers in the selected range."},
+ {s:"MS Office",q:"What is the usual file extension of a modern MS Word document?",o:[".xlsx",".pptx",".docx",".txtx"],a:2,e:".docx is the standard modern Word document extension."},
+ {s:"MS Office",q:"Which keyboard shortcut is commonly used to save a document?",o:["Ctrl + P","Ctrl + S","Ctrl + X","Ctrl + Z"],a:1,e:"Ctrl + S saves the current document."}
+];
+const tasks = ["Read the Bengali/Nepali grammar topics","Practise 10 English grammar questions","Learn percentage, ratio and profit-loss","Practise number series and coding-decoding","Revise West Bengal and Indian GK","Practise MS Word formatting and shortcuts","Learn Excel formulas: SUM, AVERAGE, COUNT, IF","Attempt one mixed practice test","Review mistakes and revise weak topics"];
+const subjectGrid=document.getElementById("subjectGrid");
+subjects.forEach(s=>{const card=document.createElement("article");card.className="subject-card";card.innerHTML=`<div class="subject-top"><h3>${s.name}</h3><span class="marks">${s.marks} marks</span></div><ul>${s.topics.map(t=>`<li>${t}</li>`).join("")}</ul>`;subjectGrid.appendChild(card)});
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
+let attemptCount=Number(localStorage.getItem("wb_attempts")||0);document.getElementById("attemptCount").textContent=attemptCount;
+const taskList=document.getElementById("taskList");const savedTasks=JSON.parse(localStorage.getItem("wb_tasks")||"{}");
+tasks.forEach((t,i)=>{const label=document.createElement("label");label.className="task";label.innerHTML=`<input type="checkbox" data-task="${i}" ${savedTasks[i]?"checked":""}><span>${t}</span>`;taskList.appendChild(label)});
+function updatePlan(){const checks=[...document.querySelectorAll("[data-task]")];const done=checks.filter(c=>c.checked).length;const pct=Math.round(done/checks.length*100);document.getElementById("progressBar").style.width=pct+"%";document.getElementById("planProgress").textContent=pct+"% complete";const state={};checks.forEach(c=>state[c.dataset.task]=c.checked);localStorage.setItem("wb_tasks",JSON.stringify(state))}
+taskList.addEventListener("change",updatePlan);updatePlan();
+let quiz=[],answers=[],index=0;
+const panel=document.getElementById("quizPanel");
+document.getElementById("startQuiz").addEventListener("click",()=>{const s=document.getElementById("subjectSelect").value;quiz=questionBank.filter(q=>s==="all"||q.s===s);answers=Array(quiz.length).fill(null);index=0;if(!quiz.length)return;renderQuestion()});
+function renderQuestion(){const q=quiz[index];panel.innerHTML=`<div class="quiz-head"><span>${q.s}</span><b>Question ${index+1} of ${quiz.length}</b></div><div class="progress-track"><div style="width:${(index+1)/quiz.length*100}%"></div></div><div class="quiz-question">${q.q}</div><div id="options">${q.o.map((o,i)=>`<button class="option ${answers[index]===i?"selected":""}" data-option="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><div class="quiz-controls"><button class="secondary" id="prevQ" ${index===0?"disabled":""}>← Previous</button><button class="btn primary" id="nextQ">${index===quiz.length-1?"Finish test":"Next question →"}</button></div>`;
+panel.querySelectorAll("[data-option]").forEach(b=>b.addEventListener("click",()=>{answers[index]=Number(b.dataset.option);renderQuestion()}));
+document.getElementById("prevQ").addEventListener("click",()=>{if(index>0){index--;renderQuestion()}});
+document.getElementById("nextQ").addEventListener("click",()=>{if(index<quiz.length-1){index++;renderQuestion()}else showResult()})}
+function showResult(){let correct=0,wrong=0,unanswered=0;quiz.forEach((q,i)=>{if(answers[i]===null)unanswered++;else if(answers[i]===q.a)correct++;else wrong++});const score=correct-wrong*.33;attemptCount++;localStorage.setItem("wb_attempts",attemptCount);document.getElementById("attemptCount").textContent=attemptCount;panel.innerHTML=`<div class="quiz-result"><span class="eyebrow">PRACTICE COMPLETE</span><strong>${score.toFixed(2)} / ${quiz.length}</strong><h3>Good effort. Review your answers.</h3><p>Correct: ${correct} · Wrong: ${wrong} · Unanswered: ${unanswered}</p><p>Score = correct answers − (wrong answers × 0.33)</p><button class="btn primary" id="reviewBtn">Review answers</button> <button class="btn secondary" id="againBtn">Try again</button></div>`;document.getElementById("reviewBtn").addEventListener("click",reviewAnswers);document.getElementById("againBtn").addEventListener("click",()=>{answers=Array(quiz.length).fill(null);index=0;renderQuestion()})}
+function reviewAnswers(){panel.innerHTML=`<h3>Answer review</h3>${quiz.map((q,i)=>`<div style="border-bottom:1px solid #edf0f4;padding:12px 0;font-size:12px"><b>${i+1}. ${q.q}</b><p>Your answer: ${answers[i]===null?"Not answered":q.o[answers[i]]}</p><p style="color:#168665">Correct answer: ${q.o[q.a]}</p><p class="muted">${q.e}</p></div>`).join("")}<button class="btn primary" id="backQuiz" style="margin-top:15px">Back to practice</button>`;document.getElementById("backQuiz").addEventListener("click",()=>{panel.innerHTML='<div class="empty-state"><div class="empty-icon">✎</div><b>Your questions will appear here</b><span>Select a subject and start practising.</span></div>'})}
